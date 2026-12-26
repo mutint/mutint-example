@@ -18,6 +18,7 @@ from mutint_example.util import sample_sharing
 from mutint_experiment.models import Experiment
 from mutint_import import breseq_folder
 from mutint_import.tests import breseq_fixture
+from mutint_sample.tests.second_caller import SecondCallerMixin
 from mutint_sample.models import Sample
 
 GD_FIXED = """#=GENOME_DIFF\t1.0
@@ -105,3 +106,8 @@ class PanelTestCase(_Fixture):
                                follow=True).content.decode()
         self.assertIn("mutint-example-table", html)
         self.assertIn("Example page", html)
+
+
+class SecondCallerTestCase(SecondCallerMixin, _Fixture):
+    def answers(self):
+        return sample_sharing(self.experiment)
