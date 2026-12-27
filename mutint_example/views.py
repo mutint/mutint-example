@@ -24,10 +24,7 @@ def example(request):
         return mutint_sample.views.common.no_experiment_selected(
             request, context, logger, "example")
     context.update({
-        "experiment_id": experiment.id,
-        "experiment_name": experiment.name,
-        "project_name": experiment.project.name,
-        "project_id": experiment.project.id,
+        **experiment.experiment_context(),
         "title": experiment.name + " Example",
         "rows": sample_sharing(experiment),
     })
